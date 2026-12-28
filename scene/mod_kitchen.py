@@ -251,7 +251,7 @@ def fire():
     v.materials.append(t.m)
     try: t.m.cycles.homogeneous_volume = False
     except Exception: pass
-FS = float(os.environ.get('FS', '1.')) / 392.; FSIG = float(os.environ.get('FSIG', '140')); FLC = eval(os.environ.get('FLC', '') or '((0., 2.0, (1., .085, .0)), (.28, 2.8, (1., .13, .001)), (.50, 3.4, (1., .26, .002)), (.68, 4.8, (1., .48, .008)), (.80, 13., (1., .66, .045)), (1., 34., (1., .76, .10)))')      # 392 = 2의 8.61제곱(1370번 노출)
+FS = float(os.environ.get('FS', '1.')) / 392.; FSIG = float(os.environ.get('FSIG', '140')); FLC = ((0., 2.0, (1., .085, .0)), (.28, 2.8, (1., .13, .001)), (.50, 3.4, (1., .26, .002)), (.68, 4.8, (1., .48, .008)), (.80, 13., (1., .66, .045)), (1., 34., (1., .76, .10)))      # 392 = 2의 8.61제곱(1370번 노출)
 FQT = float(os.environ.get('FQT', '40' if FIRE == 'fire5' else '95'))
 FV, FTEAR = [float(q) for q in os.environ.get('FTEAR', '1.35,2.0' if FIRE == 'fire5' else '1.35,1.25').split(',')]      # 결이 오르는 빠르기(m/초), 찢는 세기
 KEYW = float(os.environ.get('KEYW', '1.15')); GOB = float(os.environ.get('GOB', '1'))

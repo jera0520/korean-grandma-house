@@ -17,12 +17,14 @@
 https://github.com/jera0520/korean-grandma-house
 ```
 
-그다음은 말로 고치면 돼요. 「벽지를 연한 분홍으로 바꿔 줘」, 「장독대를 크게 뽑아 줘」, 「귤 상자를 치워 줘」처럼요.
+그다음은 말로 고치면 돼요. 아래는 「벽지를 연한 분홍으로 바꿔 줘」라고 한 번 말한 결과예요(왼쪽이 처음).
+
+<img src="docs/pink.jpg" width="720" alt="벽지만 연한 분홍으로 바뀐 안방">
 
 ## 직접 돌리기
 Claude가 없어도 그림은 나와요.
 
-1. [Blender](https://www.blender.org/download/) 5.2 이상(무료)과 파이썬 3.10 이상을 설치해요.
+1. [Blender](https://www.blender.org/download/) 5.2 이상(무료)과 파이썬 3.9 이상을 설치해요.
 2. 이 폴더에서 아래 두 줄을 돌려요. 첫 줄은 처음 한 번만이에요. 자료 640MB를 받으니 빈 공간이 2GB쯤 있어야 해요.
 
 ```
@@ -38,6 +40,7 @@ python3 house.py shot
 | 영상의 그 초에서 뽑기(0~46) | `python3 house.py shot --t 2,31` |
 | 작게 빨리 뽑기 | `python3 house.py shot 안방 --res 432x540 --spp 16` |
 | 메모리가 작을 때 | `python3 house.py shot 안방 --light` |
+| 고치기 전 그림을 남기고 뽑기 | `python3 house.py shot 안방 --out out/고침1` |
 | Blender로 열어 볼 파일 남기기 | `python3 house.py shot 안방 --save out/house.blend` |
 
 ## 시험한 환경

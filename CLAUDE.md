@@ -4,7 +4,7 @@
 
 ## 처음 받았을 때
 1. `house.py`와 `scene/shot.py`, `post/develop.py`를 훑어보고 무엇을 하는지 사용자에게 한두 줄로 알린다.
-2. Blender 5.2 이상이 있는지 본다. 없으면 blender.org에서 받아 설치하도록 안내한다.
+2. Blender 5.2 이상과 파이썬 3.9 이상이 있는지 본다. 없으면 blender.org와 python.org에서 받아 설치하도록 안내한다.
 3. `python3 house.py setup` — 자료 약 640MB를 받는다(빈 공간 2GB).
 4. `python3 house.py shot` — 안방, 마루, 마당, 부엌을 한 장씩 `out/`에 뽑는다. 네 장을 사용자에게 보여 준다.
 
@@ -13,6 +13,7 @@
 ## 돌리는 법
 - 옵션은 `python3 house.py`가 보여 준다. 렌더는 한 번에 하나만 돌린다.
 - 고치는 동안은 `--res 432x540 --spp 16`으로 작게, 다 되면 옵션 없이.
+- 같은 자리를 다시 뽑으면 앞 그림을 덮어쓴다. 고치기 전과 견주려면 `--out out/고침1`처럼 다른 폴더에 뽑는다.
 - 자리 이름: 안방 마루 마당 부엌 감나무 장독대 대문. 영상의 다른 순간은 `--t 초`(0~46), 다른 자리는 `--cam x,y,z --look x,y,z`(첫 값이 음수면 `--cam=-1,2,1.6`처럼 =로 붙인다).
 
 ## 자리 (단위 m)
@@ -25,7 +26,7 @@
 
 | 파일 | 맡은 것 | 자주 고치는 함수 |
 |---|---|---|
-| `scene/mod_room.py` | 안방 속 | 벽지·바닥 `shell`, 액자 `photos`, 달력 `calendar`, 시계 `clock`, 문갑 `console`, 텔레비전 `tv`, 문갑 위 `stuff`, 조끼 `vest`, 이불 `bedding`, 바닥 살림 `clutter` |
+| `scene/mod_room.py` | 안방 속 | 벽지·바닥 `shell`(벽지 색은 `m_wall`), 액자 `photos`, 달력 `calendar`, 시계 `clock`, 문갑 `console`, 텔레비전 `tv`, 문갑 위 `stuff`, 조끼 `vest`, 이불 `bedding`, 바닥 살림 `clutter` |
 | `scene/mod_table.py` | 양은상 | 상 `tray`, 커피 `cup`, 귤 `gyuls`, 신문 `news`, 안경 `glasses`, 사탕 `candy` |
 | `scene/mod_maru.py` | 처마 밑, 툇마루, 댓돌 | 메주 `meju`, 곶감 `gotgam`, 시래기 `siraegi`, 마늘 `maneul`, 고추 `gochu`, 호박 `hobak`, 김치통 `kimchi`, 신발 `sinbal`, 보행기 `bohaenggi` |
 | `scene/mod_house.py` | 집 겉 | 문 `door`, 지붕 `roof`, 처마 `eave`, 부엌문 `kdoor`, 굴뚝 `chimney`, 전선·계량기 `modern` |
@@ -38,7 +39,7 @@
 
 - 해와 하늘은 `scene/lib/light.py`, 해의 방향은 `plan.py`의 `SUN_AZ`, `SUN_EL`.
 - 모양 도구는 `scene/lib/core.py`, 재질 도구는 `scene/lib/mats.py`. 새로 만들기 전에 여기 있는 것을 쓴다.
-- 벽지, 달력, 액자 사진 같은 그림은 `scene/tex/`에 그려 둔 PNG다. 바꿀 때는 크기와 칸 자리를 그대로 둔다.
+- 벽지, 달력, 액자 사진 같은 그림은 `scene/tex/`에 그려 둔 PNG다. 바꿀 때는 크기와 칸 자리를 그대로 둔다. 색만 바꿀 때는 PNG를 건드리지 말고 코드에서 곱하는 색을 고친다(벽지는 `m_wall`의 `t.mul` 값).
 - `scene/tex/`의 `.npz`, 불과 김은 미리 계산해 둔 것이라 지우지 않는다.
 
 ## 지킬 것

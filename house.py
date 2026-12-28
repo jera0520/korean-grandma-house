@@ -7,6 +7,7 @@
   python3 house.py shot --cam=2.5,-3.5,1.6 --look=-1,1,1.2 --fov 55     내가 정한 자리에서 (단위 m, 자리는 CLAUDE.md)
   python3 house.py shot 안방 --res 432x540 --spp 16     작게 빨리
   python3 house.py shot 안방 --light              메모리가 작은 컴퓨터에서 (재질 그림을 줄임)
+  python3 house.py shot 안방 --out out/고침1        다른 폴더에 뽑기 (같은 폴더면 앞 그림을 덮어쓴다)
   python3 house.py shot 안방 --save out/house.blend     Blender로 열어 볼 파일도 남기기
 Blender가 다른 데 있으면 BLENDER=<실행 파일 경로>를 앞에 붙인다."""
 import os, sys, subprocess, json, shutil, tempfile, glob, hashlib, zipfile, re, time

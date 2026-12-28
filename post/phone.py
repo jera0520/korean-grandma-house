@@ -142,7 +142,7 @@ def main():
         with Pool(j) as p: p.map(one, J, 2)
         print('PNG', len(J), '장')
     elif c == 'video':
-        # 휴대폰이 한 번 묶고(HEVC 9Mbps), 올리기용으로 한 번 더 묶는다(H.264). ./bl py post/phone.py video <png폴더> <소리.wav|-> <나올.mp4>
+        # 휴대폰이 한 번 묶고(HEVC 9Mbps), 올리기용으로 한 번 더 묶는다(H.264). 쓰는 법: python post/phone.py video <png폴더> <소리.wav|-> <나올.mp4>
         import subprocess as sp; t = a[2] + '.phone.mp4'; q = ['ffmpeg', '-v', 'error', '-y', '-nostdin']; n0 = min(int(re.search(r'(\d+)\.png$', f).group(1)) for f in glob.glob(a[0] + '/*.png')); col = ['-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv']; vf = 'scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p'
         sp.run(q + ['-framerate', '30', '-start_number', str(n0), '-i', a[0] + '/f%05d.png', '-vf', vf, '-c:v', 'hevc_videotoolbox', '-b:v', '11M', '-maxrate', '16M', '-g', '30', '-tag:v', 'hvc1'] + col + [t], check=True)
         au = ['-i', a[1], '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', '-map', '0:v', '-map', '1:a', '-shortest'] if a[1] != '-' else ['-an']
