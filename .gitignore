@@ -1,0 +1,11 @@
+.venv/
+out/
+__pycache__/
+.DS_Store
+*.zip
+.data_ok
+scene/ph/
+scene/tex/*
+!scene/tex/yard/
+scene/tex/yard/*
+!scene/tex/yard/yard_shape.py
