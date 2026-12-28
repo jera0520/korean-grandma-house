@@ -3,7 +3,7 @@ out/
 __pycache__/
 .DS_Store
 *.zip
-.data_ok
+.data_ok*
 scene/ph/
 scene/tex/*
 !scene/tex/yard/

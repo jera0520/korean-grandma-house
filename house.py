@@ -30,7 +30,7 @@ def fetch(name, size):
     """받다가 끊기면 이어 받는다. 손으로 받은 파일을 이 폴더에 두어도 그것을 쓴다"""
     p = os.path.join(R, name)
     if os.path.exists(p) and os.path.getsize(p) == size: return p
-    print(f'받는 중 {name} ({size / 1e6:.0f}MB)', flush=True); curl = shutil.which('curl')
+    print(f'받는 중 {name} ({size / 1e6:.0f}MB, 모두 {len(DATA)}조각)', flush=True); curl = shutil.which('curl')
     if curl:
         for _ in range(4):
             if subprocess.call([curl, '-L', '--fail', '-sS', '-C', '-', '--retry', '3', '-o', p, URL + name]) == 0: break
@@ -43,16 +43,17 @@ def fetch(name, size):
 def setup():
     b = blender(); ok = os.path.join(R, '.data_ok')
     if not os.path.exists(ok):
+        done = set(open(ok + '.part', encoding='utf-8').read().split()) if os.path.exists(ok + '.part') else set()      # 앞서 받아 푼 조각은 건너뛴다
         for name, size, h in DATA:
+            if h in done: continue
             p = fetch(name, size)
             if sha(p) != h: os.remove(p); sys.exit(f'{name}이 깨져서 지웠습니다. 다시 돌리세요.')
-            print('푸는 중', name, flush=True)
             with zipfile.ZipFile(p) as z:
                 for n in z.namelist():
                     if not os.path.realpath(os.path.join(R, n)).startswith(os.path.realpath(os.path.join(R, 'scene')) + os.sep): sys.exit(f'이상한 경로가 들어 있음: {n}')
                 z.extractall(R)
-            os.remove(p)
-        open(ok, 'w').close()
+            os.remove(p); open(ok + '.part', 'a', encoding='utf-8').write(h + '\n')
+        os.replace(ok + '.part', ok)
     if not os.path.exists(PY): subprocess.check_call([sys.executable, '-m', 'venv', V])
     subprocess.check_call([PY, '-m', 'pip', 'install', '-q', '--disable-pip-version-check', '-r', os.path.join(R, 'requirements.txt')]); print('준비 끝. Blender:', b, '\n다음: python3 house.py shot')
 def shot(a):
